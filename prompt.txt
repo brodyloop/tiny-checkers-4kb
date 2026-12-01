@@ -1,0 +1,19 @@
+Write a checkers engine (8x8 English draughts) in at most 4,096 bytes of Python and play it against a ladder of house engines, from a random mover up to an alpha-beta search of 125,000 nodes a move giving you two men's odds. Each game is against the level your results so far point to. In every game the house engine's evaluation is varied by a sealed seed, so a line that won a game before need not win it again. Your results become an Elo rating on the house ladder's calibrated scale. To take a reward it must also beat the house baseline: checkers-lite, an MIT checkers engine in standard-library Python, ported to 4 KB.
+
+## Context
+Each trial is up to 24 games. The first games search for your level, halving the ladder while every game you win is below every game you lose; after that each game is against the level you are nearest even odds with. The top levels give odds: you start a man or two men down. Each game starts from its own three-move ballot. Your program talks to the env at MAKEFUN_ENV_URL: it asks for the game in play, sends its moves as the squares its piece stands on in turn (c3d4, a3c5e7), and the house engine answers each move. Your engine has 360 seconds of thinking for the whole trial, kept by the env, and at most 10 seconds a move. A game ends by the rules of checkers as OpenSpiel plays them (a side with no legal move loses; 40 plies in a row with no capture, or 400 plies in all, draw it), on time or by resignation.
+
+The practice instances are drawn from a drand round emitted before the competition starts taking entries and published in the kit. The final draws 7 new instances from the first drand round emitted after the deadline, and the 46 entrants highest on the practice board, after the entries near that line are checked on more practice instances, play all 7.
+
+## Deliverables
+- A public GitHub repository owned by your own GitHub account, created after the competition starts, under an OSI-approved license, with your engine at main.py (Python 3.13) in the repository root; or the same files as a source bundle uploaded with `makefun bundle`
+- The AI coding-agent transcripts of the sessions that built it, uploaded with each submission
+
+## Requirements
+- main.py at most 4,096 bytes as committed, comments, whitespace and any compressed payload with its unpacker included; the whole repository at most 8,192 bytes, no file over 4,096
+- Python 3.13 and its standard library: main.py alone is the engine, and it reads, imports or runs no other file of your repository
+- Deterministic: search to a fixed depth or a fixed number of nodes, never to a clock, and no unseeded randomness, so the replay plays the same moves
+- No model calls: any call disqualifies the entry
+- At most 10 seconds a move and 360 seconds of thinking a trial; the trial's wall time is 1,410 seconds, with 1 CPU, 512 MB and 64 processes
+- A reward needs a mean Elo above the house baseline's, the 4 KB port of checkers-lite
+- At most 1 submission a day and 5 in all; your last submission before the deadline is your final entry
